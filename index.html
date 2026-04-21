@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad 5_3 – Documentación</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;700;800&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #21262d;
+    --accent-orange: #f0883e;
+    --accent-green: #3fb950;
+    --accent-blue: #58a6ff;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --danger: #f85149;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 2.4rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+  }
+  .logo { font-size: 2.6rem; }
+  header h1 { font-size: 1.6rem; font-weight: 800; color: var(--accent-blue); }
+  header p  { font-size: .85rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+  /* ── Nav ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: .6rem 3rem;
+    display: flex; gap: 1.8rem;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--accent-blue); }
+
+  /* ── Main layout ── */
+  .wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  section { margin-bottom: 4rem; }
+
+  h2 {
+    font-size: 1.4rem; font-weight: 800;
+    color: var(--accent-blue);
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    margin: 1.6rem 0 .5rem;
+    color: var(--text);
+  }
+
+  p { color: var(--muted); margin-bottom: .8rem; }
+
+  /* ── Two-column comparison ── */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: .7rem 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #0d1117;
+  }
+  .card-header.orange { background: var(--accent-orange); }
+  .card-header.green  { background: var(--accent-green); }
+  .card-body { padding: 1.2rem; }
+
+  /* ── Code blocks ── */
+  pre {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    line-height: 1.6;
+    color: #e6edf3;
+    margin: .8rem 0 1.2rem;
+  }
+  .kw  { color: #ff7b72; }
+  .fn  { color: #d2a8ff; }
+  .cm  { color: #6e7681; font-style: italic; }
+  .st  { color: #a5d6ff; }
+  .num { color: #79c0ff; }
+
+  /* ── Docstring blocks ── */
+  .docstring {
+    background: #0d1117;
+    border-left: 3px solid var(--accent-blue);
+    padding: .8rem 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    color: var(--muted);
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 1rem;
+    white-space: pre-wrap;
+  }
+
+  /* ── Badge ── */
+  .badge {
+    display: inline-block;
+    padding: .15rem .6rem;
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    font-weight: 700;
+    margin-right: .4rem;
+  }
+  .badge.bad  { background: #3d1f0d; color: var(--accent-orange); }
+  .badge.good { background: #0f2b13; color: var(--accent-green); }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    margin: 1rem 0;
+  }
+  th {
+    background: var(--surface);
+    color: var(--accent-blue);
+    padding: .6rem 1rem;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: .55rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  tr:hover td { background: #161b22; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 1.2rem 3rem;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    .columns { grid-template-columns: 1fr; }
+    header, nav { padding: 1.2rem; }
+    .wrapper { padding: 2rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🛰</div>
+  <div>
+    <h1>ISS Real-Time Tracker – Documentación</h1>
+    <p>Actividad 5_3 · IES Rafael Alberti · 10/4/2026</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#objetivo">Objetivo</a>
+  <a href="#estructura">Estructura</a>
+  <a href="#funciones">Funciones</a>
+  <a href="#comparacion">Comparación</a>
+  <a href="#rendimiento">Rendimiento</a>
+  <a href="#rubrica">Rúbrica</a>
+</nav>
+
+<div class="wrapper">
+
+  <!-- ── OBJETIVO ── -->
+  <section id="objetivo">
+    <h2>Objetivo</h2>
+    <p>
+      Desarrollar una aplicación Python con interfaz gráfica <strong>Tkinter</strong> que
+      consulte en tiempo real la posición de la ISS (International Space Station) mediante
+      la API pública <code>open-notify.org</code> y compare dos implementaciones del mismo
+      algoritmo: una <span class="badge bad">NO OPTIMIZADA</span> y otra
+      <span class="badge good">OPTIMIZADA</span>.
+    </p>
+    <p>
+      El programa mide el rendimiento con <strong>cProfile</strong>, incluye
+      <strong>docstrings</strong> en todas las funciones relevantes y expone la
+      documentación a través de un botón <em>Help</em> en cada panel.
+    </p>
+  </section>
+
+  <!-- ── ESTRUCTURA ── -->
+  <section id="estructura">
+    <h2>Estructura del proyecto</h2>
+    <pre>actividad5_3/
+├── app.py          <span class="cm"># Código fuente principal</span>
+├── docs/
+│   ├── index.html  <span class="cm"># Esta página (documentación web)</span>
+│   └── docs.pdf    <span class="cm"># Documentación en PDF</span>
+└── README.md</pre>
+    <p>La aplicación es un único módulo Python (<code>app.py</code>) que agrupa:</p>
+    <table>
+      <thead><tr><th>Sección</th><th>Contenido</th></tr></thead>
+      <tbody>
+        <tr><td>Versión NO optimizada</td><td>fetch, calculate_speed, profile con técnicas ineficientes</td></tr>
+        <tr><td>Versión optimizada</td><td>Mismas funciones con técnicas eficientes</td></tr>
+        <tr><td>Textos de ayuda</td><td>Constantes HELP_UNOPTIMIZED y HELP_OPTIMIZED</td></tr>
+        <tr><td>ISSPanel</td><td>Clase Tkinter para cada panel lateral</td></tr>
+        <tr><td>App</td><td>Ventana principal (hereda de tk.Tk)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── FUNCIONES ── -->
+  <section id="funciones">
+    <h2>Documentación de funciones</h2>
+
+    <div class="columns">
+
+      <!-- ─ NO optimizada ─ -->
+      <div class="card">
+        <div class="card-header orange">❌ Versión NO Optimizada</div>
+        <div class="card-body">
+
+          <h3>fetch_iss_data_unoptimized()</h3>
+          <div class="docstring">Qué hace: obtiene lat, lon, altitud y timestamp de la ISS.
+Parámetros: ninguno.
+Retorna: dict con latitude, longitude, timestamp, altitude_km.
+Problemas:
+  • Itera sobre las claves del JSON con for
+  • Variables intermedias duplicadas
+  • Recalcula altitud con lista completa de 10 elementos
+  • Constantes PI y EARTH_RADIUS declaradas dentro de la función</div>
+
+          <h3>calculate_speed_unoptimized(lat1, lon1, lat2, lon2)</h3>
+          <div class="docstring">Qué hace: distancia Haversine → velocidad km/s.
+Parámetros: lat1, lon1 (pos. anterior), lat2, lon2 (pos. actual).
+Retorna: float – velocidad en km/s.
+Problemas:
+  • Redeclara PI y EARTH_RADIUS en cada llamada
+  • Variables a_val…f_val innecesariamente verbosas</div>
+
+          <h3>profile_unoptimized()</h3>
+          <div class="docstring">Qué hace: ejecuta fetch bajo cProfile.
+Retorna: str – informe con las 8 funciones más lentas.</div>
+
+        </div>
+      </div>
+
+      <!-- ─ Optimizada ─ -->
+      <div class="card">
+        <div class="card-header green">✔ Versión Optimizada</div>
+        <div class="card-body">
+
+          <h3>fetch_iss_data_optimized()</h3>
+          <div class="docstring">Qué hace: obtiene lat, lon, altitud y timestamp de la ISS.
+Parámetros: ninguno.
+Retorna: dict con latitude, longitude, timestamp, altitude_km.
+Mejoras:
+  • Acceso directo al dict JSON, sin bucles
+  • Context manager (with) para cerrar la conexión
+  • Altitud con generador (sum(... for i in ...))
+  • Constantes a nivel de módulo (_ISS_URL, _DEG2RAD…)</div>
+
+          <h3>calculate_speed_optimized(lat1, lon1, lat2, lon2)</h3>
+          <div class="docstring">Qué hace: distancia Haversine → velocidad km/s.
+Parámetros: lat1, lon1 (pos. anterior), lat2, lon2 (pos. actual).
+Retorna: float – velocidad en km/s.
+Mejoras:
+  • Usa _DEG2RAD del módulo
+  • Haversine en expresión compacta de 4 líneas</div>
+
+          <h3>profile_optimized()</h3>
+          <div class="docstring">Qué hace: ejecuta fetch bajo cProfile.
+Retorna: str – informe con las 8 funciones más lentas.</div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ISSPanel y App -->
+    <h3>ISSPanel (clase Tkinter)</h3>
+    <div class="docstring">Panel que muestra los datos de la ISS para una versión concreta.
+Parámetros del constructor:
+  parent    – widget padre
+  title     – texto del encabezado
+  fetch_fn  – función de obtención de datos
+  profile_fn– función de profiling
+  help_text – texto de ayuda (docstrings)
+  color     – color de acento (#f0883e | #3fb950)
+  tag       – etiqueta identificativa
+Métodos públicos:
+  start()      – lanza el hilo de actualización (cada 5 s)
+  stop()       – detiene el hilo
+  show_help()  – abre ventana emergente con documentación</div>
+
+    <h3>App (ventana principal)</h3>
+    <div class="docstring">Hereda de tk.Tk. Crea la cabecera, los dos ISSPanel y el pie.
+Dimensiones mínimas: 900 × 640 px.</div>
+
+  </section>
+
+  <!-- ── COMPARACIÓN ── -->
+  <section id="comparacion">
+    <h2>Comparación de versiones</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Aspecto</th>
+          <th><span class="badge bad">NO Optimizada</span></th>
+          <th><span class="badge good">Optimizada</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Acceso al JSON</td>
+          <td>Bucle <code>for key in data</code> → dict auxiliar</td>
+          <td>Acceso directo <code>data["iss_position"]</code></td>
+        </tr>
+        <tr>
+          <td>Conexión HTTP</td>
+          <td><code>urlopen</code> sin context manager</td>
+          <td><code>with urlopen(...) as r</code></td>
+        </tr>
+        <tr>
+          <td>Cálculo altitud</td>
+          <td>Lista de 10 elementos + <code>sum/len</code></td>
+          <td>Generador inline: <code>sum(... for i in ...)/10</code></td>
+        </tr>
+        <tr>
+          <td>Constantes</td>
+          <td>Declaradas dentro de cada función</td>
+          <td>A nivel de módulo (<code>_DEG2RAD</code>, <code>_EARTH_RADIUS</code>…)</td>
+        </tr>
+        <tr>
+          <td>Variables intermedias</td>
+          <td>a_val, b_val, c_val, d_val, e_val, f_val</td>
+          <td>Expresión directa en 4 líneas</td>
+        </tr>
+        <tr>
+          <td>Duplicados</td>
+          <td>PI2, EARTH_RADIUS2, lat_rounded2, lon_rounded2</td>
+          <td>Sin duplicados</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Fragmento NO optimizado</h3>
+    <pre><span class="cm"># Bucle innecesario para copiar el dict</span>
+keys_list = []
+<span class="kw">for</span> key <span class="kw">in</span> data:
+    keys_list.append(key)
+
+<span class="cm"># Variables duplicadas</span>
+lat_rounded2 = round(lat_float, <span class="num">4</span>)  <span class="cm"># ← ya existe lat_rounded</span>
+coords_list = [lat_rounded, lon_rounded, lat_rounded2, lon_rounded2]</pre>
+
+    <h3>Fragmento optimizado</h3>
+    <pre>pos = data[<span class="st">"iss_position"</span>]
+lat = round(float(pos[<span class="st">"latitude"</span>]),  <span class="num">4</span>)
+lon = round(float(pos[<span class="st">"longitude"</span>]), <span class="num">4</span>)
+
+<span class="cm"># Generador en lugar de lista completa</span>
+altitude = _ALT_BASE + sum(<span class="fn">math.sin</span>(i) * <span class="num">2</span> <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">10</span>)) / <span class="num">10</span></pre>
+  </section>
+
+  <!-- ── RENDIMIENTO ── -->
+  <section id="rendimiento">
+    <h2>Análisis de rendimiento con cProfile</h2>
+    <p>
+      Cada panel muestra en tiempo real el informe de <code>cProfile</code> para
+      su versión. Las columnas más relevantes son:
+    </p>
+    <table>
+      <thead><tr><th>Columna cProfile</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td>ncalls</td><td>Número de llamadas a esa función</td></tr>
+        <tr><td>tottime</td><td>Tiempo total dentro de la función (sin sub-llamadas)</td></tr>
+        <tr><td>cumtime</td><td>Tiempo acumulado incluyendo sub-llamadas</td></tr>
+        <tr><td>percall</td><td>Tiempo medio por llamada</td></tr>
+        <tr><td>filename:lineno(function)</td><td>Ubicación de la función</td></tr>
+      </tbody>
+    </table>
+    <p>
+      El informe se ordena por <code>cumulative</code> y muestra las 8 funciones
+      más costosas. La versión optimizada debería mostrar un
+      <strong style="color:var(--accent-green)">cumtime menor</strong> en
+      <code>fetch_iss_data_optimized</code> respecto a
+      <code>fetch_iss_data_unoptimized</code>.
+    </p>
+  </section>
+
+  <!-- ── RÚBRICA ── -->
+  <section id="rubrica">
+    <h2>Autoevaluación según rúbrica</h2>
+    <table>
+      <thead><tr><th>Criterio</th><th>Implementación</th><th>Puntuación esperada</th></tr></thead>
+      <tbody>
+        <tr><td>Funcionamiento</td><td>Hilo separado, sin bloquear la UI, manejo de errores de red</td><td>Excelente</td></tr>
+        <tr><td>Interfaz Tkinter</td><td>Dos paneles, separador, header, footer, colores de estado</td><td>Excelente</td></tr>
+        <tr><td>Comparación de versiones</td><td>Bucles vs. acceso directo, lista vs. generador, constantes</td><td>Excelente</td></tr>
+        <tr><td>Optimización</td><td>set/dict/generadores, funciones built-in, módulo de constantes</td><td>Excelente</td></tr>
+        <tr><td>cProfile</td><td>Panel ScrolledText actualizado cada 5 s con las 8 funciones más lentas</td><td>Bien/Excelente</td></tr>
+        <tr><td>Docstrings y Help</td><td>Todas las funciones con what/params/returns; ventana emergente</td><td>Excelente</td></tr>
+        <tr><td>Documentación web + PDF</td><td>Esta página HTML + docs.pdf</td><td>Excelente</td></tr>
+        <tr><td>Clean Code</td><td>Nombres descriptivos, funciones cortas, constantes al módulo</td><td>Excelente</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<footer>
+  Actividad 5_3 · IES Rafael Alberti · 10/4/2026 · API: open-notify.org
+</footer>
+
+</body>
+</html>
